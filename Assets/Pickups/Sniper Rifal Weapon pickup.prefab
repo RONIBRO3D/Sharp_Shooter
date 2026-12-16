@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &7520236742262878425
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1240555470021401652}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 860f35edef6dcfe40b58b14593dfeafb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 860f35edef6dcfe40b58b14593dfeafb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.013
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 860f35edef6dcfe40b58b14593dfeafb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 860f35edef6dcfe40b58b14593dfeafb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 860f35edef6dcfe40b58b14593dfeafb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 860f35edef6dcfe40b58b14593dfeafb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 860f35edef6dcfe40b58b14593dfeafb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 860f35edef6dcfe40b58b14593dfeafb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 860f35edef6dcfe40b58b14593dfeafb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 860f35edef6dcfe40b58b14593dfeafb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 860f35edef6dcfe40b58b14593dfeafb, type: 3}
+      propertyPath: m_Name
+      value: Sniper_01_Blue
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 860f35edef6dcfe40b58b14593dfeafb, type: 3}
+--- !u!4 &8059057411548649266 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 860f35edef6dcfe40b58b14593dfeafb, type: 3}
+  m_PrefabInstance: {fileID: 7520236742262878425}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &9062454222767452998
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3254977478664452524, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+      propertyPath: m_Name
+      value: Sniper Rifal Weapon pickup
+      objectReference: {fileID: 0}
+    - target: {fileID: 5191457366597725330, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.8957553
+      objectReference: {fileID: 0}
+    - target: {fileID: 5191457366597725330, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.967
+      objectReference: {fileID: 0}
+    - target: {fileID: 5191457366597725330, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 6.5013156
+      objectReference: {fileID: 0}
+    - target: {fileID: 5191457366597725330, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5191457366597725330, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5191457366597725330, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5191457366597725330, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5191457366597725330, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5191457366597725330, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5191457366597725330, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7476937641197732838, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7971689517731486930, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+      propertyPath: weaponSO
+      value: 
+      objectReference: {fileID: 11400000, guid: 8dd8269f14b534941ab519572dccd153, type: 2}
+    - target: {fileID: 7971689517731486930, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+      propertyPath: RotationSpeed
+      value: 100
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: 3082540531737318424, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7850645759753056114, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8059057411548649266}
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+--- !u!4 &1240555470021401652 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7850645759753056114, guid: 3219570aea90c9242b7c02f0cd1bd351, type: 3}
+  m_PrefabInstance: {fileID: 9062454222767452998}
+  m_PrefabAsset: {fileID: 0}
