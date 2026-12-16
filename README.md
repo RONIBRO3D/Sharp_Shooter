@@ -1,0 +1,2 @@
+# Sharp_shooter
+This FPS project is part of my learning journey with GameDev.tv. I built this project to demonstrate the skills and knowledge I've gained throughout its development.  Although the project is based on a GameDev.tv course, I haven't simply copied the instructor's work. I've faced numerous challenges, encountered bugs, worked through difficult problems, and experienced a significant learning curve along the way.  This project represents not just what I've built, but also what I've learned, the problems I've solved, and how I've grown as a game programmer.
