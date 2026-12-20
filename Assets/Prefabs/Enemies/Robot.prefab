@@ -208,6 +208,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   RobotExplosionVFX: {fileID: 2763080300926846898, guid: a77def463ee6bf846a187eba1d4ecca7, type: 3}
   StartingHealth: 3
+  destructionSound: {fileID: 8300000, guid: 8f19bc3ace397e341b3cb3fb2a4e698c, type: 3}
+  destructionVolume: 1
 --- !u!195 &2241852804944623705
 NavMeshAgent:
   m_ObjectHideFlags: 0

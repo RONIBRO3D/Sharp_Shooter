@@ -12,13 +12,16 @@ public abstract class BasePickup : MonoBehaviour
 
     public void OnTriggerEnter(Collider other)
     {
+        if (!other.CompareTag("Player")) return;
 
-        if (other.CompareTag("Player"))
+        ActiveWepon activeWepon = other.GetComponentInChildren<ActiveWepon>();
+
+        if (activeWepon == null || !activeWepon.isActiveAndEnabled)
         {
-            ActiveWepon activeWepon = other.GetComponentInChildren<ActiveWepon>();
-            OnPickUp(activeWepon);
-            Destroy(gameObject);
+            return;
         }
+        OnPickUp(activeWepon);
+        Destroy(gameObject);
     }
 
     protected abstract void OnPickUp(ActiveWepon activeWepon);

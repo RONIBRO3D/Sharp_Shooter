@@ -12,4 +12,9 @@ public class WeaponSO : ScriptableObject
     public float ZoomAmount = 10f;
     public float ZoomRotationSpeed;
     public int MagazineSize = 30;
+
+    [Header("Audio Settings")]
+    public AudioClip FireSound;
+    [Range(0f, 1f)]
+    public float FireVolume = 1f;
 }

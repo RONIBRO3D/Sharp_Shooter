@@ -10,18 +10,24 @@ public class ActiveWepon : MonoBehaviour
     [SerializeField] CinemachineVirtualCamera PlayerFollowCamera;
     [SerializeField] Camera WeaponCamera;
     [SerializeField] TMP_Text AmmoText;
+    [SerializeField] AudioSource weaponAudioSource;
+
+    int CurrentAmmo;
+    const string ShootAnimation = "Shoot";
+    float DefaultFOV;
+    float DefaultWeaponFOV;
+    bool isZoomed;
+    float TimeSinceLastShot;
+    bool wasFiringAutomatically;
+    float DefaultRotationSpeed;
     WeaponSO CurrentWeaponSO;
+
     StarterAssetsInputs starterAssetsInputs;
     EnemyHealth enemyHealth;
     Weapon CurrentWeapon;
     Animator animator;
     FirstPersonController firstPersonController;
-    int CurrentAmmo;
-    const string ShootAnimation = "Shoot";
 
-    float DefaultFOV;
-    float TimeSinceLastShot;
-    float DefaultRotationSpeed;
 
 
     private void Awake()
@@ -30,29 +36,33 @@ public class ActiveWepon : MonoBehaviour
         firstPersonController = GetComponentInParent<FirstPersonController>();
         animator = GetComponent<Animator>();
         DefaultFOV = PlayerFollowCamera.m_Lens.FieldOfView;
+        DefaultWeaponFOV = WeaponCamera.fieldOfView;
         DefaultRotationSpeed = firstPersonController.RotationSpeed;
     }
     void Start()
     {
         SwitchWeapon(StartingWeapon);
-        AdjustAmmo(CurrentWeaponSO.MagazineSize);
     }
 
     void Update()
     {
-        
         HandleShoot();
         HandleZoom();
     }
 
     public void AdjustAmmo(int Amount)
     {
-        CurrentAmmo += Amount;
+        SetAmmo(CurrentAmmo + Amount);
+    }
 
-        if (CurrentAmmo > CurrentWeaponSO.MagazineSize)
-        {
-            CurrentAmmo = CurrentWeaponSO.MagazineSize;
-        }
+    private void SetAmmo(int amount)
+    {
+        CurrentAmmo = Mathf.Clamp(amount, 0, CurrentWeaponSO.MagazineSize);
+        UpdateAmmoUI();
+    }
+
+    private void UpdateAmmoUI()
+    {
         AmmoText.text = CurrentAmmo.ToString("D2");
     }
 
@@ -61,59 +71,107 @@ public class ActiveWepon : MonoBehaviour
     {
         if (CurrentWeapon)
         {
+            SetZoom(false);
             Destroy(CurrentWeapon.gameObject);
         }
 
         Weapon newWeapon = Instantiate(weaponSO.WeaponPrefab, transform).GetComponentInChildren<Weapon>();
         CurrentWeapon = newWeapon;
         this.CurrentWeaponSO = weaponSO;
-        AdjustAmmo(CurrentWeaponSO.MagazineSize);
+        wasFiringAutomatically = false;
+        SetAmmo(CurrentWeaponSO.MagazineSize);
     }
 
     private void HandleShoot()
     {
         TimeSinceLastShot += Time.deltaTime;
+        bool wantsToShoot = starterAssetsInputs.shoot;
+        bool isAutomatic = CurrentWeaponSO.IsAutomatic;
 
-        if (!starterAssetsInputs.shoot) return;
-
-        if (TimeSinceLastShot >= CurrentWeaponSO.FireRate && CurrentAmmo > 0)
+        if (!wantsToShoot)
         {
-            CurrentWeapon.Shoot(CurrentWeaponSO);
-            animator.Play(ShootAnimation, 0, 0.0f);
-            TimeSinceLastShot = 0f;
-            AdjustAmmo(-1);
-
+            wasFiringAutomatically = false;
+            return;
         }
 
-        if (!CurrentWeaponSO.IsAutomatic)
+        if (CurrentAmmo <= 0)
+        {
+            wasFiringAutomatically = false;
+        }
+
+        if (CanFire())
+        {
+            FireWeapon();
+        }
+
+        if (!isAutomatic)
         {
             starterAssetsInputs.ShootInput(false);
         }
-       
     }
 
-    void HandleZoom()
+    private bool CanFire()
     {
+        return CurrentAmmo > 0 && TimeSinceLastShot >= CurrentWeaponSO.FireRate;
 
-        if (!CurrentWeaponSO.CanZoom) return;
+    }
 
-        if (starterAssetsInputs.zoom)
+    private void FireWeapon()
+    {
+        CurrentWeapon.Shoot(CurrentWeaponSO);
+        PlayFireSound();
+        animator.Play(ShootAnimation, 0, 0.0f);
+        AdjustAmmo(-1);
+        float fireInterval = CurrentWeaponSO.FireRate;
+
+        if (wasFiringAutomatically && CurrentWeaponSO.IsAutomatic && fireInterval > 0f)
         {
-            ZoomVignette.SetActive(true);
-            CurrentWeapon.MuzzleFlash.gameObject.SetActive(false);
-            PlayerFollowCamera.m_Lens.FieldOfView = CurrentWeaponSO.ZoomAmount;
-            WeaponCamera.fieldOfView = CurrentWeaponSO.ZoomAmount;
-            firstPersonController.ChangeRotationSpeed(CurrentWeaponSO.ZoomRotationSpeed);
-            
+            TimeSinceLastShot %= fireInterval;
         }
         else
         {
-            ZoomVignette.SetActive(false);
-            CurrentWeapon.MuzzleFlash.gameObject.SetActive(true);
-            PlayerFollowCamera.m_Lens.FieldOfView = DefaultFOV;
-            WeaponCamera.fieldOfView = DefaultFOV;  
-            firstPersonController.ChangeRotationSpeed(DefaultRotationSpeed);
+            TimeSinceLastShot = 0f;
         }
+        wasFiringAutomatically = CurrentWeaponSO.IsAutomatic && CurrentAmmo > 0;
     }
-  
+
+    private void PlayFireSound()
+    {
+        if (weaponAudioSource == null || CurrentWeaponSO == null || CurrentWeaponSO.FireSound == null)
+        {
+            return;
+        }
+        weaponAudioSource.PlayOneShot(CurrentWeaponSO.FireSound, CurrentWeaponSO.FireVolume);
+    }
+
+    private void HandleZoom()
+    {
+        bool shouldZoom = CurrentWeaponSO.CanZoom && starterAssetsInputs.zoom;
+        SetZoom(shouldZoom);
+    }
+
+    private void SetZoom(bool zoom)
+    {
+        if (isZoomed == zoom) return;
+
+        isZoomed = zoom;
+
+        ZoomVignette.SetActive(zoom);
+        CurrentWeapon.MuzzleFlash.gameObject.SetActive(!zoom);
+        PlayerFollowCamera.m_Lens.FieldOfView = zoom ? CurrentWeaponSO.ZoomAmount : DefaultFOV;
+        WeaponCamera.fieldOfView = zoom ? CurrentWeaponSO.ZoomAmount : DefaultWeaponFOV;
+        firstPersonController.ChangeRotationSpeed(zoom ? CurrentWeaponSO.ZoomRotationSpeed : DefaultRotationSpeed);
+    }
+
+    public void DisableWeapon()
+    {
+        SetZoom(false);
+
+        wasFiringAutomatically = false;
+
+        starterAssetsInputs.ShootInput(false);
+        starterAssetsInputs.ZoomInput(false);
+
+        enabled = false;
+    }
 }
