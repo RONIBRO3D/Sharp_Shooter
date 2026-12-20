@@ -1,0 +1,8 @@
+# Unity cache and local settings
+/Library/
+/Temp/
+/Logs/
+/UserSettings/
+*.csproj*
+*.sln
+*.slnx
