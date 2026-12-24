@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
 {
     [SerializeField] TMP_Text EnemiesLeftText;
     [SerializeField] GameObject YouWinText;
+    [SerializeField] private GameOverPresentation gameOverPresentation;
     [Header("Game State Audio")]
     [SerializeField] private AudioSource gameAudioSource;
     [SerializeField] private AudioSource backgroundMusic;
@@ -58,7 +59,8 @@ public class GameManager : MonoBehaviour
             State = GameState.GameOver;
             GameEnded?.Invoke();
             PlayGameStateSound(gameOverSound, gameOverVolume);
-            defeatedPlayer.GameOver();
+            gameOverPresentation.Show();
+            Destroy(defeatedPlayer.gameObject);
         }
     }
 

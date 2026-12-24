@@ -22,4 +22,4 @@ MonoBehaviour:
   ZoomRotationSpeed: 0
   MagazineSize: 12
   FireSound: {fileID: 8300000, guid: 21541bf19d629e44dbe68bfb5a8b12bc, type: 3}
-  FireVolume: 1
+  FireVolume: 0.8

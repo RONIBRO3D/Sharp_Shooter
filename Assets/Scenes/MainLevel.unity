@@ -196250,6 +196250,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1245840956}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &695319140 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7433886433717401144, guid: 92420745c060d9b47b243cfb727db33f, type: 3}
+  m_PrefabInstance: {fileID: 1708818787}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &704068046
 GameObject:
   m_ObjectHideFlags: 0
@@ -445519,7 +445524,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5709435605793834229, guid: 92420745c060d9b47b243cfb727db33f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1941863714}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7433886433717401144, guid: 92420745c060d9b47b243cfb727db33f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1725383778}
   m_SourcePrefab: {fileID: 100100000, guid: 92420745c060d9b47b243cfb727db33f, type: 3}
 --- !u!1 &1710328137
 GameObject:
@@ -453298,6 +453306,30 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5709435605793834229, guid: 92420745c060d9b47b243cfb727db33f, type: 3}
   m_PrefabInstance: {fileID: 1708818787}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1725383778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 695319140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1328e78073f992346adbc792bc6540bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthUI
+  playerHealth: {fileID: 1980552352}
+  shieldBars:
+  - {fileID: 1581687937}
+  - {fileID: 794885512}
+  - {fileID: 1302729856}
+  - {fileID: 432075990}
+  - {fileID: 705395616}
+  - {fileID: 1652561050}
+  - {fileID: 922503621}
+  - {fileID: 1311746795}
+  - {fileID: 1824817384}
+  - {fileID: 720244581}
 --- !u!1 &1728797318
 GameObject:
   m_ObjectHideFlags: 0
@@ -532627,6 +532659,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1245840956}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1980552350 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7462307347723830155, guid: 6999cc5cb502f5346b763e9d6a653bf4, type: 3}
+  m_PrefabInstance: {fileID: 6167657392971651741}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1980552352 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2890540150674065653, guid: 6999cc5cb502f5346b763e9d6a653bf4, type: 3}
+  m_PrefabInstance: {fileID: 6167657392971651741}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1980552350}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcc4689c2b57b5848861c5140b5012a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+--- !u!114 &1980552358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1980552350}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d19699cb5bb10204fac461aaa3ea9d26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerGameplayController
+  gameManager: {fileID: 1879242443}
 --- !u!1 &1984356435
 GameObject:
   m_ObjectHideFlags: 0
@@ -599225,6 +599286,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1879242443}
     - target: {fileID: 2890540150674065653, guid: 6999cc5cb502f5346b763e9d6a653bf4, type: 3}
+      propertyPath: StartingHealth
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2890540150674065653, guid: 6999cc5cb502f5346b763e9d6a653bf4, type: 3}
       propertyPath: GameOverContainer
       value: 
       objectReference: {fileID: 312228483}
@@ -599296,6 +599361,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7462307347723830155, guid: 6999cc5cb502f5346b763e9d6a653bf4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1980552358}
     - targetCorrespondingSourceObject: {fileID: 2374321481438979495, guid: 6999cc5cb502f5346b763e9d6a653bf4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1141446840}
