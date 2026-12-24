@@ -10,15 +10,11 @@ public class PlayerHealthUI : MonoBehaviour
     {
         if (playerHealth == null)
         {
-            Debug.LogError(
-                "PlayerHealth reference is missing.", this);
-
+            Debug.LogError("PlayerHealth reference is missing.", this);
             enabled = false;
             return;
         }
-
         playerHealth.HealthChanged += UpdateShieldUI;
-
         UpdateShieldUI(playerHealth.CurrentHealth);
     }
 

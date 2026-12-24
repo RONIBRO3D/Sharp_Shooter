@@ -1,12 +1,10 @@
-using StarterAssets;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;   
 
 public class Robot : MonoBehaviour
 {
+    [SerializeField] private Transform playerTarget;
     NavMeshAgent agent;
-    FirstPersonController player;
     EnemyHealth enemyHealth;
    
 
@@ -15,17 +13,25 @@ public class Robot : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         enemyHealth = GetComponent<EnemyHealth>();
 
-    }   
-    void Start()
-    {
-        player = FindFirstObjectByType<FirstPersonController>();
     }
-    void Update()
+    public void Initialize(Transform target)
     {
-        if(!player) return;
-        agent.SetDestination(player.transform.position);
+        playerTarget = target;
     }
 
+    private void Start()
+    {
+        if (playerTarget == null)
+        {
+            Debug.LogError("Robot has no player target assigned.", this);
+            enabled = false;
+        }
+    }
+    private void Update()
+    {
+        if (playerTarget == null) return;
+        agent.SetDestination(playerTarget.position);
+    }
     private void OnTriggerEnter(Collider other)
     {
         if(other.gameObject.CompareTag("Player"))

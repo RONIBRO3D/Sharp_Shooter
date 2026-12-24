@@ -5,27 +5,52 @@ public class EnemyHealth : MonoBehaviour
 {
     [SerializeField] GameObject RobotExplosionVFX;
     [SerializeField] int StartingHealth = 3;
-    private int CurrentHealth;
-    private bool isDead = false;
+    [Header("Scene References")]
+    [SerializeField] private GameManager sceneGameManager;
+
+    internal GameManager Manager { get; private set; }
+
     [Header("Destruction Audio")]
     [SerializeField] private AudioClip destructionSound;
 
     [Range(0f, 1f)]
     [SerializeField] private float destructionVolume = 0.8f;
 
-    private GameManager gameManager;
+    private int CurrentHealth;
+    private bool isDead = false;
 
     private void Awake()
     {
         CurrentHealth = StartingHealth;
-        gameManager = FindFirstObjectByType<GameManager>();
-        gameManager.AdjustEnemiesLeft(1);
+
+        if (sceneGameManager != null)
+        {
+            RegisterWith(sceneGameManager);
+        }
+    }
+
+    internal void RegisterWith(GameManager manager)
+    {
+        if (manager == null || Manager != null || isDead)
+        {
+            return;
+        }
+
+        Manager = manager;
+        Manager.AdjustEnemiesLeft(1);
+    }
+
+    private void Start()
+    {
+        if (Manager == null)
+        {
+            Debug.LogError("EnemyHealth has no GameManager assigned.", this);
+        }
     }
 
     public void TakeDamage(int Damage)
     {
         if (isDead || Damage <= 0) return;
-
         CurrentHealth -= Damage;
 
         if (CurrentHealth <= 0)
@@ -45,7 +70,12 @@ public class EnemyHealth : MonoBehaviour
         if (isDead) return;
         isDead = true;
         CurrentHealth = 0;
-        gameManager.AdjustEnemiesLeft(-1);
+
+        if (Manager != null)
+        {
+            Manager.AdjustEnemiesLeft(-1);
+        }
+
         PlayDestructionSound();
         Instantiate(RobotExplosionVFX, transform.position, Quaternion.identity);
         Destroy(gameObject);

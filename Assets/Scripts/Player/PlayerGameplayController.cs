@@ -18,9 +18,7 @@ public class PlayerGameplayController : MonoBehaviour
 
         if (gameManager == null || activeWeapon == null)
         {
-            Debug.LogError(
-                "Player gameplay dependencies are missing.", this);
-
+            Debug.LogError("Player gameplay dependencies are missing.", this);
             enabled = false;
         }
     }

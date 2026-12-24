@@ -338,6 +338,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   RobotExplosionVFX: {fileID: 2763080300926846898, guid: a77def463ee6bf846a187eba1d4ecca7, type: 3}
   StartingHealth: 3
+  destructionSound: {fileID: 8300000, guid: 8f19bc3ace397e341b3cb3fb2a4e698c, type: 3}
+  destructionVolume: 0.8
 --- !u!114 &2871075009512277004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -356,6 +358,7 @@ MonoBehaviour:
   ProjectilePrefab: {fileID: 3037334163240970367, guid: 255524ba3093bc64fa665710050b5c51, type: 3}
   FireRate: 1
   ProjectileDamage: 2
+  player: {fileID: 0}
 --- !u!1 &8509452582490710278
 GameObject:
   m_ObjectHideFlags: 0

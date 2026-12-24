@@ -10,12 +10,17 @@ public class Turrent : MonoBehaviour
     [SerializeField] GameObject ProjectilePrefab;
     [SerializeField] float FireRate = 4f;
     [SerializeField] int ProjectileDamage = 10;
-    
-    PlayerHealth player;
+    [SerializeField] private PlayerHealth player;
 
-    void Awake()
+    private void Awake()
     {
-        player = FindFirstObjectByType<PlayerHealth>();
+        if (player == null)
+        {
+            Debug.LogError("PlayerHealth is missing on Turrent.", this);
+            enabled = false;
+            return;
+        }
+
         StartCoroutine(FireRoutine());
     }
 
@@ -32,7 +37,6 @@ public class Turrent : MonoBehaviour
     {
         while (player != null && player.IsAlive == true && PlayerTargetPoint != null)
         {
-            
             Projectile projectile = Instantiate(ProjectilePrefab, ProjectileSpawnPoint.position, Quaternion.LookRotation(PlayerTargetPoint.position - ProjectileSpawnPoint.position)).GetComponent<Projectile>();
             projectile.Init(ProjectileDamage);
             yield return new WaitForSeconds(FireRate);

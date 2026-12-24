@@ -19,15 +19,12 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int Damage)
     {
-        if (!IsAlive ||
-            Damage <= 0 ||
-            gameManager.State != GameManager.GameState.Playing)
+        if (!IsAlive || Damage <= 0 || gameManager.State != GameManager.GameState.Playing)
         {
             return;
         }
 
         CurrentHealth = Mathf.Max(0, CurrentHealth - Damage);
-
         HealthChanged?.Invoke(CurrentHealth);
 
         if (CurrentHealth == 0)
