@@ -29,17 +29,10 @@ public class Weapon : MonoBehaviour
 
         Transform cameraTransform = mainCamera.transform;
 
-        Ray ray = new Ray(
-            cameraTransform.position,
-            cameraTransform.forward
-        );
+        Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
 
-        if (Physics.Raycast(
-            ray,
-            out RaycastHit hit,
-            Mathf.Infinity,
-            layerMask,
-            QueryTriggerInteraction.Ignore))
+
+        if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, layerMask, QueryTriggerInteraction.Ignore))
         {
             ProcessHit(hit, weaponSO);
         }
@@ -47,8 +40,7 @@ public class Weapon : MonoBehaviour
 
     private void PlayFiringEffects()
     {
-        if (MuzzleFlash != null &&
-            MuzzleFlash.gameObject.activeInHierarchy)
+        if (MuzzleFlash != null && MuzzleFlash.gameObject.activeInHierarchy)
         {
             MuzzleFlash.Play();
         }
@@ -61,8 +53,8 @@ public class Weapon : MonoBehaviour
 
     private void ProcessHit(RaycastHit hit, WeaponSO weaponSO)
     {
-        EnemyHealth enemyHealth =
-            hit.collider.GetComponentInParent<EnemyHealth>();
+        EnemyHealth enemyHealth = hit.collider.GetComponentInParent<EnemyHealth>();
+
 
         if (enemyHealth != null)
         {
@@ -71,11 +63,7 @@ public class Weapon : MonoBehaviour
 
         if (weaponSO.HitVFXprefab != null)
         {
-            Instantiate(
-                weaponSO.HitVFXprefab,
-                hit.point,
-                Quaternion.identity
-            );
+            Instantiate(weaponSO.HitVFXprefab, hit.point, Quaternion.identity);
         }
     }
 }

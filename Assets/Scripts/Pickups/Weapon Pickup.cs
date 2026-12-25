@@ -3,8 +3,8 @@ using UnityEngine;
 public class WeaponPickup : BasePickup
 {
     [SerializeField] WeaponSO weaponSO;
-    protected override void OnPickUp(ActiveWepon activeWepon)
+    protected override bool TryPickUp(ActiveWepon activeWepon)
     {
-        activeWepon.SwitchWeapon(weaponSO);
+        return activeWepon.TryPickUpWeapon(weaponSO);
     }
 }

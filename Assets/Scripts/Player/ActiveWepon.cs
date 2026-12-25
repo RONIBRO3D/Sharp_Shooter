@@ -55,6 +55,19 @@ public class ActiveWepon : MonoBehaviour
         SetAmmo(CurrentAmmo + Amount);
     }
 
+    public bool TryAddAmmo(int amount)
+    {
+        if (CurrentWeaponSO == null || amount <= 0) return false;
+
+        int space = CurrentWeaponSO.MagazineSize - CurrentAmmo;
+
+        if (space <= 0) return false;
+
+        AdjustAmmo(Mathf.Min(amount, space));
+
+        return true;
+    }
+
     private void SetAmmo(int amount)
     {
         CurrentAmmo = Mathf.Clamp(amount, 0, CurrentWeaponSO.MagazineSize);
@@ -64,6 +77,31 @@ public class ActiveWepon : MonoBehaviour
     private void UpdateAmmoUI()
     {
         AmmoText.text = CurrentAmmo.ToString("D2");
+    }
+
+    public bool TryPickUpWeapon(WeaponSO weaponSO)
+    {
+        if (weaponSO == null || weaponSO.MagazineSize <= 0)
+        {
+            Debug.LogWarning("Invalid weapon configuration.", this);
+            return false;
+        }
+
+        GameObject prefab = weaponSO.WeaponPrefab;
+
+        if (prefab == null || !prefab.activeSelf || prefab.GetComponentInChildren<Weapon>() == null)
+        {
+            Debug.LogWarning($"Invalid weapon prefab for {weaponSO.name}.", this);
+            return false;
+        }
+
+        if (CurrentWeapon != null && CurrentWeaponSO == weaponSO)
+        {
+            return TryAddAmmo(weaponSO.MagazineSize);
+        }
+
+        SwitchWeapon(weaponSO);
+        return true;
     }
 
 

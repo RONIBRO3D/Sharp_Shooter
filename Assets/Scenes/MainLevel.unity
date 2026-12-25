@@ -127,6 +127,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1692480859}
     m_Modifications:
+    - target: {fileID: 1795290047423557454, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
+      propertyPath: AmmoAmount
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1813449503659871936, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
       propertyPath: m_LocalPosition.x
       value: 12.83
@@ -183539,6 +183543,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1692480859}
     m_Modifications:
+    - target: {fileID: 1795290047423557454, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
+      propertyPath: AmmoAmount
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1813449503659871936, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
       propertyPath: m_LocalPosition.x
       value: -21.216
@@ -299103,6 +299111,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1692480859}
     m_Modifications:
+    - target: {fileID: 1795290047423557454, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
+      propertyPath: AmmoAmount
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1813449503659871936, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.21
@@ -598282,6 +598294,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1692480859}
     m_Modifications:
+    - target: {fileID: 1795290047423557454, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
+      propertyPath: AmmoAmount
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1813449503659871936, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.26
