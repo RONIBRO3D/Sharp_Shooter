@@ -1,9 +1,13 @@
 using UnityEngine;
-
+[RequireComponent(typeof(Rigidbody))]
 public class Projectile : MonoBehaviour
 {
     [SerializeField] GameObject ProjectileExplosionHitVFX;
     [SerializeField] float Speed = 10f;
+    [SerializeField, Min(0.1f)]
+    private float lifetimeSeconds = 10f;
+
+    private bool hasImpacted;
     int Damage;
     Rigidbody rb;
    
@@ -14,10 +18,12 @@ public class Projectile : MonoBehaviour
         rb = GetComponent<Rigidbody>();
        
     }
-    void Start()
+    private void Start()
     {
+        Destroy(gameObject, lifetimeSeconds);
         rb.linearVelocity = transform.forward * Speed;
     }
+
 
     public void Init(int damage)
     {
@@ -27,10 +33,21 @@ public class Projectile : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        PlayerHealth playerHealth = collision.gameObject.GetComponentInParent<PlayerHealth>();
-        playerHealth?.TakeDamage(Damage);
-        Instantiate(ProjectileExplosionHitVFX, transform.position, Quaternion.identity);
+        if (hasImpacted) return;
+
+        hasImpacted = true;
         Destroy(gameObject);
+        PlayerHealth playerHealth = collision.collider.GetComponentInParent<PlayerHealth>();
+
+        if (playerHealth != null)
+        {
+            playerHealth.TakeDamage(Damage);
+        }
+
+        if (ProjectileExplosionHitVFX != null)
+        {
+            Instantiate(ProjectileExplosionHitVFX, transform.position, Quaternion.identity);
+        }
     }
 
 }
