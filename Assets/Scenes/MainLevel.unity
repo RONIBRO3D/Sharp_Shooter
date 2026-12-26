@@ -129,7 +129,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1795290047423557454, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
       propertyPath: AmmoAmount
-      value: 1
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 1813449503659871936, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
       propertyPath: m_LocalPosition.x
@@ -183545,7 +183545,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1795290047423557454, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
       propertyPath: AmmoAmount
-      value: 1
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 1813449503659871936, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
       propertyPath: m_LocalPosition.x
@@ -299113,7 +299113,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1795290047423557454, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
       propertyPath: AmmoAmount
-      value: 1
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 1813449503659871936, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
       propertyPath: m_LocalPosition.x
@@ -598294,10 +598294,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1692480859}
     m_Modifications:
-    - target: {fileID: 1795290047423557454, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
-      propertyPath: AmmoAmount
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 1813449503659871936, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.26
@@ -598338,21 +598334,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2475399130786876410, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
-      propertyPath: m_Layer
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5995518411187905386, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
-      propertyPath: m_Layer
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6993250089659157159, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
       propertyPath: m_Name
       value: Ammo Pickup
-      objectReference: {fileID: 0}
-    - target: {fileID: 6993250089659157159, guid: 8d345305cd511744ebc186ecc75b5380, type: 3}
-      propertyPath: m_Layer
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

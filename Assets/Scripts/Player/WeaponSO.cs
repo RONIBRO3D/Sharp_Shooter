@@ -17,4 +17,15 @@ public class WeaponSO : ScriptableObject
     public AudioClip FireSound;
     [Range(0f, 1f)]
     public float FireVolume = 1f;
+
+    private void OnValidate()
+    {
+        Damage = Mathf.Max(1, Damage);
+        MagazineSize = Mathf.Max(1, MagazineSize);
+
+        if (FireRate <= 0f || float.IsNaN(FireRate) || float.IsInfinity(FireRate))
+        {
+            FireRate = 1f;
+        }
+    }
 }

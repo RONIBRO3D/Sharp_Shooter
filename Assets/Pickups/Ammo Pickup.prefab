@@ -78,6 +78,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca748879d812ddf48bd4c88c44580db4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmmoPickup
+  RotationSpeed: 100
+  AmmoAmount: 100
 --- !u!135 &2656380022583375768
 SphereCollider:
   m_ObjectHideFlags: 0

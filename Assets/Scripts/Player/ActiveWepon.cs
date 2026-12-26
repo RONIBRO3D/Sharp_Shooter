@@ -25,6 +25,7 @@ public class ActiveWepon : MonoBehaviour
     StarterAssetsInputs starterAssetsInputs;
     EnemyHealth enemyHealth;
     Weapon CurrentWeapon;
+    GameObject equippedWeaponRoot;
     Animator animator;
     FirstPersonController firstPersonController;
 
@@ -46,6 +47,8 @@ public class ActiveWepon : MonoBehaviour
 
     void Update()
     {
+        if (CurrentWeapon == null || CurrentWeaponSO == null) return;
+
         HandleShoot();
         HandleZoom();
     }
@@ -81,9 +84,25 @@ public class ActiveWepon : MonoBehaviour
 
     public bool TryPickUpWeapon(WeaponSO weaponSO)
     {
-        if (weaponSO == null || weaponSO.MagazineSize <= 0)
+        return TryEquipWeapon(weaponSO, fromPickup: true);
+    }
+
+    public void SwitchWeapon(WeaponSO weaponSO)
+    {
+        TryEquipWeapon(weaponSO, fromPickup: false);
+    }
+
+    private bool TryEquipWeapon(WeaponSO weaponSO, bool fromPickup)
+    {
+        if (weaponSO == null)
         {
-            Debug.LogWarning("Invalid weapon configuration.", this);
+            Debug.LogWarning("No WeaponSO assigned.", this);
+            return false;
+        }
+
+        if (weaponSO.Damage <= 0 || weaponSO.MagazineSize <= 0 || weaponSO.FireRate <= 0f || float.IsNaN(weaponSO.FireRate) || float.IsInfinity(weaponSO.FireRate))
+        {
+            Debug.LogWarning($"Invalid weapon stats on {weaponSO.name}.", this);
             return false;
         }
 
@@ -95,29 +114,36 @@ public class ActiveWepon : MonoBehaviour
             return false;
         }
 
-        if (CurrentWeapon != null && CurrentWeaponSO == weaponSO)
+        if (fromPickup && CurrentWeapon != null &&
+            CurrentWeaponSO == weaponSO)
         {
             return TryAddAmmo(weaponSO.MagazineSize);
         }
 
-        SwitchWeapon(weaponSO);
-        return true;
-    }
+        GameObject newRoot = Instantiate(prefab, transform);
+        Weapon newWeapon = newRoot.GetComponentInChildren<Weapon>();
 
-
-    public void SwitchWeapon(WeaponSO weaponSO)
-    {
-        if (CurrentWeapon)
+        if (newWeapon == null || !newWeapon.isActiveAndEnabled)
         {
-            SetZoom(false);
-            Destroy(CurrentWeapon.gameObject);
+            Destroy(newRoot);
+
+            Debug.LogWarning($"No active Weapon on {prefab.name}.", this);
+            return false;
         }
 
-        Weapon newWeapon = Instantiate(weaponSO.WeaponPrefab, transform).GetComponentInChildren<Weapon>();
+        SetZoom(false);
+
+        if (equippedWeaponRoot != null)
+            Destroy(equippedWeaponRoot);
+
+        equippedWeaponRoot = newRoot;
         CurrentWeapon = newWeapon;
-        this.CurrentWeaponSO = weaponSO;
+        CurrentWeaponSO = weaponSO;
+
         wasFiringAutomatically = false;
-        SetAmmo(CurrentWeaponSO.MagazineSize);
+        SetAmmo(weaponSO.MagazineSize);
+
+        return true;
     }
 
     private void HandleShoot()
@@ -194,8 +220,11 @@ public class ActiveWepon : MonoBehaviour
 
         isZoomed = zoom;
 
-        ZoomVignette.SetActive(zoom);
-        CurrentWeapon.MuzzleFlash.gameObject.SetActive(!zoom);
+        if (ZoomVignette != null)
+            ZoomVignette.SetActive(zoom);
+
+        if (CurrentWeapon != null && CurrentWeapon.MuzzleFlash != null)
+            CurrentWeapon.MuzzleFlash.gameObject.SetActive(!zoom);
         PlayerFollowCamera.m_Lens.FieldOfView = zoom ? CurrentWeaponSO.ZoomAmount : DefaultFOV;
         WeaponCamera.fieldOfView = zoom ? CurrentWeaponSO.ZoomAmount : DefaultWeaponFOV;
         firstPersonController.ChangeRotationSpeed(zoom ? CurrentWeaponSO.ZoomRotationSpeed : DefaultRotationSpeed);
