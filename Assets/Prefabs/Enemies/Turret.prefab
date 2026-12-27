@@ -156,7 +156,7 @@ GameObject:
   - component: {fileID: 2589783311474335390}
   - component: {fileID: 1630720651952006380}
   m_Layer: 0
-  m_Name: TurrentHead
+  m_Name: TurretHead
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -302,7 +302,7 @@ GameObject:
   - component: {fileID: 866038179065409952}
   - component: {fileID: 2871075009512277004}
   m_Layer: 0
-  m_Name: Turrent
+  m_Name: Turret
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -338,6 +338,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   RobotExplosionVFX: {fileID: 2763080300926846898, guid: a77def463ee6bf846a187eba1d4ecca7, type: 3}
   StartingHealth: 3
+  sceneGameManager: {fileID: 0}
   destructionSound: {fileID: 8300000, guid: 8f19bc3ace397e341b3cb3fb2a4e698c, type: 3}
   destructionVolume: 0.8
 --- !u!114 &2871075009512277004
@@ -352,7 +353,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca908d10031ecbe42a89ff78ce16a927, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turrent
-  TurrentHead: {fileID: 7007412135656576932}
+  TurretHead: {fileID: 7007412135656576932}
   PlayerTargetPoint: {fileID: 0}
   ProjectileSpawnPoint: {fileID: 2494136414778157601}
   ProjectilePrefab: {fileID: 3037334163240970367, guid: 255524ba3093bc64fa665710050b5c51, type: 3}
@@ -372,7 +373,7 @@ GameObject:
   - component: {fileID: 7091378642175355478}
   - component: {fileID: 5743082858496442113}
   m_Layer: 0
-  m_Name: TurrentBase
+  m_Name: TurretBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

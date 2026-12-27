@@ -1,10 +1,13 @@
-using Unity.VisualScripting;
+using UnityEngine.Serialization;
 using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    [SerializeField] GameObject RobotExplosionVFX;
-    [SerializeField] int StartingHealth = 3;
+    [FormerlySerializedAs("RobotExplosionVFX")]
+    [SerializeField] private GameObject robotExplosionVFX;
+
+    [FormerlySerializedAs("StartingHealth")]
+    [SerializeField] private int startingHealth = 3;
     [Header("Scene References")]
     [SerializeField] private GameManager sceneGameManager;
 
@@ -16,12 +19,12 @@ public class EnemyHealth : MonoBehaviour
     [Range(0f, 1f)]
     [SerializeField] private float destructionVolume = 0.8f;
 
-    private int CurrentHealth;
+    private int currentHealth;
     private bool isDead = false;
 
     private void Awake()
     {
-        CurrentHealth = StartingHealth;
+        currentHealth = startingHealth;
 
         if (sceneGameManager != null)
         {
@@ -48,19 +51,20 @@ public class EnemyHealth : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int Damage)
+    public void TakeDamage(int damage)
     {
-        if (isDead || Damage <= 0) return;
-        CurrentHealth -= Damage;
+        if (isDead || damage <= 0) return;
 
-        if (CurrentHealth <= 0)
+        currentHealth -= damage;
+
+        if (currentHealth <= 0)
         {
             Die();
         }
     }
 
 
-    public void SelfDistruct()
+    public void SelfDestruct()
     {
         Die();
     }
@@ -69,7 +73,7 @@ public class EnemyHealth : MonoBehaviour
     {
         if (isDead) return;
         isDead = true;
-        CurrentHealth = 0;
+        currentHealth = 0;
 
         if (Manager != null)
         {
@@ -77,7 +81,16 @@ public class EnemyHealth : MonoBehaviour
         }
 
         PlayDestructionSound();
-        Instantiate(RobotExplosionVFX, transform.position, Quaternion.identity);
+
+        if (robotExplosionVFX != null)
+        {
+            Instantiate(robotExplosionVFX, transform.position, Quaternion.identity);
+        }
+        else
+        {
+            Debug.LogError("Explosion VFX prefab is missing.", this);
+        }
+
         Destroy(gameObject);
     }
 

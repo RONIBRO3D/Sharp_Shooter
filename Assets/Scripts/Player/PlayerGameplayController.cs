@@ -8,24 +8,33 @@ public class PlayerGameplayController : MonoBehaviour
 
     private FirstPersonController firstPersonController;
     private StarterAssetsInputs starterAssetsInputs;
-    private ActiveWepon activeWeapon;
+    private ActiveWeapon activeWeapon;
 
     private void Awake()
     {
         firstPersonController = GetComponent<FirstPersonController>();
         starterAssetsInputs = GetComponent<StarterAssetsInputs>();
-        activeWeapon = GetComponentInChildren<ActiveWepon>(true);
+        activeWeapon = GetComponentInChildren<ActiveWeapon>(true);
 
-        if (gameManager == null || activeWeapon == null)
+        if (gameManager == null)
+        {
+            Debug.LogError("GameManager is missing on PlayerGameplayController.", this);
+            enabled = false;
+            return;
+        }
+
+        if (firstPersonController == null || starterAssetsInputs == null || activeWeapon == null)
         {
             Debug.LogError("Player gameplay dependencies are missing.", this);
-            enabled = false;
         }
     }
 
     private void OnEnable()
     {
-        gameManager.GameEnded += DisableGameplay;
+        if (gameManager != null)
+        {
+            gameManager.GameEnded += DisableGameplay;
+        }
     }
 
     private void OnDisable()
@@ -38,14 +47,24 @@ public class PlayerGameplayController : MonoBehaviour
 
     private void DisableGameplay()
     {
-        activeWeapon.DisableWeapon();
+        if (activeWeapon != null)
+        {
+            activeWeapon.DisableWeapon();
+        }
 
-        firstPersonController.enabled = false;
+        if (firstPersonController != null)
+        {
+            firstPersonController.enabled = false;
+        }
 
-        starterAssetsInputs.cursorLocked = false;
-        starterAssetsInputs.SetCursorState(false);
+        if (starterAssetsInputs != null)
+        {
+            starterAssetsInputs.cursorLocked = false;
+            starterAssetsInputs.SetCursorState(false);
+        }
 
         Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
     }
 }
 

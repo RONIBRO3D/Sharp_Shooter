@@ -166034,11 +166034,11 @@ Transform:
   m_GameObject: {fileID: 569969827}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 14.34401, y: 2.43232, z: 1.64023}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 972235228}
+  m_Father: {fileID: 1202621088}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &569969829
 MonoBehaviour:
@@ -268322,7 +268322,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 569969828}
   - {fileID: 97407675}
   - {fileID: 287898508}
   m_Father: {fileID: 0}
@@ -284176,6 +284175,10 @@ PrefabInstance:
       propertyPath: PlayerTargetPoint
       value: 
       objectReference: {fileID: 9095356001078262155}
+    - target: {fileID: 2871075009512277004, guid: 997883ff48560504ba9f61842ab073fc, type: 3}
+      propertyPath: playerTargetPoint
+      value: 
+      objectReference: {fileID: 9095356001078262155}
     - target: {fileID: 3780569535686456987, guid: 997883ff48560504ba9f61842ab073fc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.08
@@ -284218,7 +284221,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7802479977643767380, guid: 997883ff48560504ba9f61842ab073fc, type: 3}
       propertyPath: m_Name
-      value: Turrent (1)
+      value: Turret (1)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -329842,6 +329845,40 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1199428198}
   m_Mesh: {fileID: -1511676228107950770, guid: 3c4f14ad438897d43a269df8de7f23ab, type: 3}
+--- !u!1 &1202621087
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1202621088}
+  m_Layer: 0
+  m_Name: 'Nav Mesh '
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1202621088
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1202621087}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 14.34401, y: 2.43232, z: 1.64023}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 569969828}
+  - {fileID: 1528363866}
+  - {fileID: 1560262678}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1203658247
 GameObject:
   m_ObjectHideFlags: 0
@@ -396597,6 +396634,10 @@ PrefabInstance:
       propertyPath: PlayerTargetPoint
       value: 
       objectReference: {fileID: 9095356001078262155}
+    - target: {fileID: 2871075009512277004, guid: 997883ff48560504ba9f61842ab073fc, type: 3}
+      propertyPath: playerTargetPoint
+      value: 
+      objectReference: {fileID: 9095356001078262155}
     - target: {fileID: 3780569535686456987, guid: 997883ff48560504ba9f61842ab073fc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -30.14
@@ -396639,7 +396680,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7802479977643767380, guid: 997883ff48560504ba9f61842ab073fc, type: 3}
       propertyPath: m_Name
-      value: Turrent (2)
+      value: Turret (2)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -396987,6 +397028,63 @@ Transform:
   - {fileID: 1718177452}
   m_Father: {fileID: 1525882694}
   m_LocalEulerAnglesHint: {x: 0, y: -184.381, z: 0}
+--- !u!1 &1528363865
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1528363866}
+  - component: {fileID: 1528363867}
+  m_Layer: 0
+  m_Name: ContainerNavMeshLink
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1528363866
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1528363865}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.17631167, z: 0, w: 0.9843344}
+  m_LocalPosition: {x: -0.65, y: 2.2260003, z: -7.31}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1202621088}
+  m_LocalEulerAnglesHint: {x: 0, y: 20.31, z: 0}
+--- !u!114 &1528363867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1528363865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eeb5dc026fdf4b488bc7ae0138ab719, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshLink
+  m_SerializedVersion: 1
+  m_AgentTypeID: 0
+  m_StartPoint: {x: 0.000001803143, y: 0, z: -1.1975309}
+  m_EndPoint: {x: 0.0000016124794, y: -0.52000237, z: 1.835801}
+  m_StartTransform: {fileID: 0}
+  m_EndTransform: {fileID: 0}
+  m_Activated: 1
+  m_Width: 1
+  m_CostModifier: 1
+  m_IsOverridingCost: 0
+  m_Bidirectional: 1
+  m_AutoUpdatePosition: 0
+  m_Area: 0
 --- !u!1 &1529960012
 GameObject:
   m_ObjectHideFlags: 0
@@ -397279,6 +397377,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1560262677
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1560262678}
+  - component: {fileID: 1560262679}
+  m_Layer: 0
+  m_Name: PodiumNavMeshLink
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1560262678
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1560262677}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.6151387, z: 0, w: 0.78841895}
+  m_LocalPosition: {x: 5.238, y: 5.682, z: -11.653}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1202621088}
+  m_LocalEulerAnglesHint: {x: 0, y: 75.924, z: 0}
+--- !u!114 &1560262679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1560262677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6eeb5dc026fdf4b488bc7ae0138ab719, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshLink
+  m_SerializedVersion: 1
+  m_AgentTypeID: 0
+  m_StartPoint: {x: 0.00291, y: -0.5542, z: -1.46152}
+  m_EndPoint: {x: 0.01703, y: 0.45685, z: 2.10905}
+  m_StartTransform: {fileID: 0}
+  m_EndTransform: {fileID: 0}
+  m_Activated: 1
+  m_Width: 0.8
+  m_CostModifier: 7.28
+  m_IsOverridingCost: 0
+  m_Bidirectional: 1
+  m_AutoUpdatePosition: 0
+  m_Area: 2
 --- !u!1 &1563041471
 GameObject:
   m_ObjectHideFlags: 0
@@ -597843,6 +597998,10 @@ PrefabInstance:
       propertyPath: PlayerTargetPoint
       value: 
       objectReference: {fileID: 9095356001078262155}
+    - target: {fileID: 2871075009512277004, guid: 997883ff48560504ba9f61842ab073fc, type: 3}
+      propertyPath: playerTargetPoint
+      value: 
+      objectReference: {fileID: 9095356001078262155}
     - target: {fileID: 3780569535686456987, guid: 997883ff48560504ba9f61842ab073fc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.2484865
@@ -597885,7 +598044,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7802479977643767380, guid: 997883ff48560504ba9f61842ab073fc, type: 3}
       propertyPath: m_Name
-      value: Turrent
+      value: Turret
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -598396,6 +598555,7 @@ SceneRoots:
   - {fileID: 1121443919}
   - {fileID: 1558753908}
   - {fileID: 1203658248}
+  - {fileID: 1202621088}
   - {fileID: 972235228}
   - {fileID: 6167657392971651741}
   - {fileID: 1708818787}

@@ -1,11 +1,18 @@
+using UnityEngine.AI;
+using UnityEngine.Serialization;
 using UnityEngine;
 using System.Collections;
 
 public class RobotSpawnGate : MonoBehaviour
 {
-    [SerializeField] GameObject EnemyPrefab;
-    [SerializeField] float RobotSpawnInterval = 5f;
-    [SerializeField] Transform SpawnPoint;
+    [FormerlySerializedAs("EnemyPrefab")]
+    [SerializeField] private GameObject enemyPrefab;
+
+    [FormerlySerializedAs("RobotSpawnInterval")]
+    [SerializeField] private float robotSpawnInterval = 5f;
+
+    [FormerlySerializedAs("SpawnPoint")]
+    [SerializeField] private Transform spawnPoint;
     [SerializeField] private PlayerHealth playerHealth;
 
     private EnemyHealth gateHealth;
@@ -19,14 +26,22 @@ public class RobotSpawnGate : MonoBehaviour
             return;
         }
 
-    
-        if (EnemyPrefab == null || SpawnPoint == null || EnemyPrefab.GetComponentInChildren<Robot>(true) == null)
+        if (enemyPrefab == null || !enemyPrefab.activeSelf || spawnPoint == null)
         {
-            Debug.LogError("Spawn gate requires a spawn point and a prefab containing Robot.", this);
+            Debug.LogError("Enemy prefab is missing, inactive, or spawn point is missing.", this);
             enabled = false;
             return;
         }
-  
+
+        Robot prefabRobot = enemyPrefab.GetComponentInChildren<Robot>(true);
+
+        if (prefabRobot == null || !prefabRobot.TryGetComponent<EnemyHealth>(out _) || !prefabRobot.TryGetComponent<NavMeshAgent>(out _))
+        {
+            Debug.LogError("Enemy prefab requires Robot, EnemyHealth and NavMeshAgent on the same GameObject.", this);
+            enabled = false;
+            return;
+        }
+
         if (!TryGetComponent(out gateHealth) || gateHealth.Manager == null)
         {
             Debug.LogError("Spawn gate requires a registered EnemyHealth component.", this);
@@ -34,26 +49,38 @@ public class RobotSpawnGate : MonoBehaviour
             return;
         }
 
-        StartCoroutine(EnemySpwanCorutine());
+        StartCoroutine(SpawnEnemiesRoutine());
     }
 
-    IEnumerator EnemySpwanCorutine()
+    private IEnumerator SpawnEnemiesRoutine()
     {
-        while (playerHealth != null && playerHealth.IsAlive == true)
+        while (playerHealth != null && playerHealth.IsAlive)
         {
-            SpawnEnemy();
-            yield return new WaitForSeconds(RobotSpawnInterval);
+            if (!TrySpawnEnemy()) yield break;
+
+            yield return new WaitForSeconds(robotSpawnInterval);
         }
     }
 
-    private void SpawnEnemy()
+    private bool TrySpawnEnemy()
     {
-        GameObject spawnedEnemy = Instantiate(EnemyPrefab, SpawnPoint.position, SpawnPoint.rotation);
+        GameObject spawnedEnemy = Instantiate(
+            enemyPrefab, spawnPoint.position, spawnPoint.rotation);
+
         Robot robot = spawnedEnemy.GetComponentInChildren<Robot>(true);
-        EnemyHealth robotHealth = robot.GetComponent<EnemyHealth>();
+
+        if (robot == null || !robot.isActiveAndEnabled || !robot.TryGetComponent(out EnemyHealth robotHealth) ||
+            !robotHealth.isActiveAndEnabled || !robot.TryGetComponent(out NavMeshAgent agent) ||
+            !agent.isActiveAndEnabled)
+        {
+            Debug.LogError("Spawned robot has inactive or missing components.", this);
+            Destroy(spawnedEnemy);
+            return false;
+        }
 
         robotHealth.RegisterWith(gateHealth.Manager);
         robot.Initialize(playerHealth.transform);
-    
+
+        return true;
     }
 }

@@ -33,8 +33,12 @@ public class PlayerHealthUI : MonoBehaviour
 
     private void UpdateShieldUI(int currentHealth)
     {
+        if (shieldBars == null || shieldBars.Length == 0) return;
+
         for (int i = 0; i < shieldBars.Length; i++)
         {
+            if (shieldBars[i] == null) continue;
+
             shieldBars[i].enabled = i < currentHealth;
         }
     }

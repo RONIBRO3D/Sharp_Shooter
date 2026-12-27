@@ -11,10 +11,31 @@ public class GameOverPresentation : MonoBehaviour
 
     public void Show()
     {
-        weaponCamera.SetParent(null, true);
+        if (weaponCamera != null)
+        {
+            weaponCamera.SetParent(null, true);
+        }
+        else
+        {
+            Debug.LogWarning("Weapon camera is missing.", this);
+        }
 
-        gameOverCamera.Priority = cameraPriority;
+        if (gameOverCamera != null)
+        {
+            gameOverCamera.Priority = cameraPriority;
+        }
+        else
+        {
+            Debug.LogWarning("Game Over camera is missing.", this);
+        }
 
-        gameOverContainer.SetActive(true);
+        if (gameOverContainer != null)
+        {
+            gameOverContainer.SetActive(true);
+        }
+        else
+        {
+            Debug.LogError("Game Over container is missing.", this);
+        }
     }
 }

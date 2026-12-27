@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public abstract class BasePickup : MonoBehaviour
@@ -18,7 +17,7 @@ public abstract class BasePickup : MonoBehaviour
 
         if (!other.CompareTag("Player")) return;
 
-        ActiveWepon activeWepon = other.GetComponentInChildren<ActiveWepon>();
+        ActiveWeapon activeWepon = other.GetComponentInChildren<ActiveWeapon>();
 
         if (activeWepon == null || !activeWepon.isActiveAndEnabled) return;
 
@@ -32,5 +31,5 @@ public abstract class BasePickup : MonoBehaviour
 
         Destroy(gameObject);
     }
-    protected abstract bool TryPickUp(ActiveWepon activeWepon);
+    protected abstract bool TryPickUp(ActiveWeapon activeWepon);
 }

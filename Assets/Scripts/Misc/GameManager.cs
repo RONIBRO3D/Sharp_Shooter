@@ -28,12 +28,27 @@ public class GameManager : MonoBehaviour
     const string ENEMIES_LEFT_String = "Enemies Left: ";
 
     private PlayerHealth defeatedPlayer;
+
+    private void Awake()
+    {
+        if (EnemiesLeftText == null)
+            Debug.LogError("Enemy counter text is missing.", this);
+
+        if (YouWinText == null)
+            Debug.LogError("Victory text is missing.", this);
+
+        if (gameOverPresentation == null)
+            Debug.LogError("Game Over presentation is missing.", this);
+    }
     public void AdjustEnemiesLeft(int amount)
     {
         if (State != GameState.Playing || amount == 0) return;
 
         EnemiesLeft += amount;
-        EnemiesLeftText.text = ENEMIES_LEFT_String + EnemiesLeft.ToString();
+        if (EnemiesLeftText != null)
+        {
+            EnemiesLeftText.text = ENEMIES_LEFT_String + EnemiesLeft.ToString();
+        }
         cleared = EnemiesLeft == 0;
     }
 
@@ -51,7 +66,10 @@ public class GameManager : MonoBehaviour
         {
             State = GameState.Victory;
             GameEnded?.Invoke();
-            YouWinText.SetActive(true);
+            if (YouWinText != null)
+            {
+                YouWinText.SetActive(true);
+            }
             PlayGameStateSound(victorySound, victoryVolume);
         }
         else if (defeatedPlayer != null)
@@ -59,7 +77,10 @@ public class GameManager : MonoBehaviour
             State = GameState.GameOver;
             GameEnded?.Invoke();
             PlayGameStateSound(gameOverSound, gameOverVolume);
-            gameOverPresentation.Show();
+            if (gameOverPresentation != null)
+            {
+                gameOverPresentation.Show();
+            }
             Destroy(defeatedPlayer.gameObject);
         }
     }

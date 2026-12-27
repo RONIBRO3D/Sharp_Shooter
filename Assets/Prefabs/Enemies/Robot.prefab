@@ -194,6 +194,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8575b836c71c70c4fa6589a97cb4fd1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Robot
+  playerTarget: {fileID: 0}
+  jumpClearance: 0.55
 --- !u!114 &2309728169066367012
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206,8 +208,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68f5f2bccef6cb04eb3a9384aafa893b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  RobotExplosionVFX: {fileID: 2763080300926846898, guid: a77def463ee6bf846a187eba1d4ecca7, type: 3}
-  StartingHealth: 3
+  robotExplosionVFX: {fileID: 2763080300926846898, guid: a77def463ee6bf846a187eba1d4ecca7, type: 3}
+  startingHealth: 3
+  sceneGameManager: {fileID: 0}
   destructionSound: {fileID: 8300000, guid: 8f19bc3ace397e341b3cb3fb2a4e698c, type: 3}
   destructionVolume: 1
 --- !u!195 &2241852804944623705

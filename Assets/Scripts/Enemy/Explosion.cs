@@ -1,10 +1,9 @@
 using UnityEngine;
 
-public class Explosioin : MonoBehaviour
+public class Explosion : MonoBehaviour
 {
     [SerializeField] float radius = 2f;
     [SerializeField] int damage = 3;
-    PlayerHealth playerHealth;
 
     void Start()
     {
@@ -18,17 +17,26 @@ public class Explosioin : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, radius);
     }
 
-    void Explode()
+    private void Explode()
     {
+        if (radius <= 0f || damage <= 0)
+        {
+            Debug.LogWarning("Explosion radius and damage must be positive.", this);
+            return;
+        }
+
         Collider[] hitColliders = Physics.OverlapSphere(transform.position, radius);
 
         foreach (Collider hitCollider in hitColliders)
         {
-            playerHealth = hitCollider.GetComponent<PlayerHealth>();
+            if (hitCollider == null) continue;
 
-            if (!playerHealth) continue;
+            PlayerHealth playerHealth = hitCollider.GetComponentInParent<PlayerHealth>();
+
+            if (playerHealth == null) continue;
+
             playerHealth.TakeDamage(damage);
+            return;
         }
-        
     }
 }

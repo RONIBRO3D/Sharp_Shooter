@@ -14,11 +14,18 @@ public class PlayerHealth : MonoBehaviour
     private void Awake()
     {
         CurrentHealth = StartingHealth;
+
+        if (gameManager == null)
+        {
+            Debug.LogError("GameManager is missing on PlayerHealth.", this);
+        }
     }
 
 
     public void TakeDamage(int Damage)
     {
+        if (gameManager == null) return;
+
         if (!IsAlive || Damage <= 0 || gameManager.State != GameManager.GameState.Playing)
         {
             return;
@@ -32,8 +39,7 @@ public class PlayerHealth : MonoBehaviour
             IsAlive = false;
             gameManager.ReportPlayerDeath(this);
         }
-    }
 
-  
-    
+        HealthChanged?.Invoke(CurrentHealth);
+    }
 }

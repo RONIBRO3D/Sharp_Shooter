@@ -20,11 +20,17 @@ public class Projectile : MonoBehaviour
     }
     private void Start()
     {
+        if (rb == null)
+        {
+            Debug.LogError("Projectile is missing a Rigidbody.", this);
+            Destroy(gameObject);
+            return;
+        }
+
         Destroy(gameObject, lifetimeSeconds);
         rb.linearVelocity = transform.forward * Speed;
     }
-
-
+    
     public void Init(int damage)
     {
         this.Damage = damage;

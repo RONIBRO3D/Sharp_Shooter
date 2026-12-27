@@ -3,7 +3,7 @@ using TMPro;
 using Unity.Cinemachine;
 using UnityEngine;
 
-public class ActiveWepon : MonoBehaviour
+public class ActiveWeapon : MonoBehaviour
 {
     [SerializeField] WeaponSO StartingWeapon;
     [SerializeField] GameObject ZoomVignette;
@@ -23,7 +23,6 @@ public class ActiveWepon : MonoBehaviour
     WeaponSO CurrentWeaponSO;
 
     StarterAssetsInputs starterAssetsInputs;
-    EnemyHealth enemyHealth;
     Weapon CurrentWeapon;
     GameObject equippedWeaponRoot;
     Animator animator;
@@ -36,6 +35,14 @@ public class ActiveWepon : MonoBehaviour
         starterAssetsInputs = GetComponentInParent<StarterAssetsInputs>();
         firstPersonController = GetComponentInParent<FirstPersonController>();
         animator = GetComponent<Animator>();
+
+        if (starterAssetsInputs == null || firstPersonController == null || PlayerFollowCamera == null || WeaponCamera == null)
+        {
+            Debug.LogError("ActiveWeapon is missing required dependencies.", this);
+            enabled = false;
+            return;
+        }
+
         DefaultFOV = PlayerFollowCamera.m_Lens.FieldOfView;
         DefaultWeaponFOV = WeaponCamera.fieldOfView;
         DefaultRotationSpeed = firstPersonController.RotationSpeed;
@@ -79,6 +86,8 @@ public class ActiveWepon : MonoBehaviour
 
     private void UpdateAmmoUI()
     {
+        if (AmmoText == null) return;
+
         AmmoText.text = CurrentAmmo.ToString("D2");
     }
 
@@ -184,7 +193,10 @@ public class ActiveWepon : MonoBehaviour
     {
         CurrentWeapon.Shoot(CurrentWeaponSO);
         PlayFireSound();
-        animator.Play(ShootAnimation, 0, 0.0f);
+        if (animator != null)
+        {
+            animator.Play(ShootAnimation, 0, 0.0f);
+        }
         AdjustAmmo(-1);
         float fireInterval = CurrentWeaponSO.FireRate;
 
@@ -236,8 +248,11 @@ public class ActiveWepon : MonoBehaviour
 
         wasFiringAutomatically = false;
 
-        starterAssetsInputs.ShootInput(false);
-        starterAssetsInputs.ZoomInput(false);
+        if (starterAssetsInputs != null)
+        {
+            starterAssetsInputs.ShootInput(false);
+            starterAssetsInputs.ZoomInput(false);
+        }
 
         enabled = false;
     }
