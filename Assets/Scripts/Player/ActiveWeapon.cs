@@ -7,7 +7,7 @@ public class ActiveWeapon : MonoBehaviour
 {
     [SerializeField] WeaponSO StartingWeapon;
     [SerializeField] GameObject ZoomVignette;
-    [SerializeField] CinemachineVirtualCamera PlayerFollowCamera;
+    [SerializeField] CinemachineCamera PlayerFollowCamera;
     [SerializeField] Camera WeaponCamera;
     [SerializeField] TMP_Text AmmoText;
     [SerializeField] AudioSource weaponAudioSource;
@@ -43,7 +43,7 @@ public class ActiveWeapon : MonoBehaviour
             return;
         }
 
-        DefaultFOV = PlayerFollowCamera.m_Lens.FieldOfView;
+        DefaultFOV = PlayerFollowCamera.Lens.FieldOfView;
         DefaultWeaponFOV = WeaponCamera.fieldOfView;
         DefaultRotationSpeed = firstPersonController.RotationSpeed;
     }
@@ -237,7 +237,7 @@ public class ActiveWeapon : MonoBehaviour
 
         if (CurrentWeapon != null && CurrentWeapon.MuzzleFlash != null)
             CurrentWeapon.MuzzleFlash.gameObject.SetActive(!zoom);
-        PlayerFollowCamera.m_Lens.FieldOfView = zoom ? CurrentWeaponSO.ZoomAmount : DefaultFOV;
+        PlayerFollowCamera.Lens.FieldOfView = zoom ? CurrentWeaponSO.ZoomAmount : DefaultFOV;
         WeaponCamera.fieldOfView = zoom ? CurrentWeaponSO.ZoomAmount : DefaultWeaponFOV;
         firstPersonController.ChangeRotationSpeed(zoom ? CurrentWeaponSO.ZoomRotationSpeed : DefaultRotationSpeed);
     }

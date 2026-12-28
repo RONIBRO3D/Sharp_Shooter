@@ -3,6 +3,7 @@ using Unity.Cinemachine;
 
 public class Weapon : MonoBehaviour
 {
+    public static event System.Action HitConfirmed;
     [SerializeField] public ParticleSystem MuzzleFlash;
     [SerializeField] LayerMask layerMask;
 
@@ -55,10 +56,10 @@ public class Weapon : MonoBehaviour
     {
         EnemyHealth enemyHealth = hit.collider.GetComponentInParent<EnemyHealth>();
 
+        if (enemyHealth != null && enemyHealth.TryTakeDamage(weaponSO.Damage))
 
-        if (enemyHealth != null)
         {
-            enemyHealth.TakeDamage(weaponSO.Damage);
+            HitConfirmed?.Invoke();
         }
 
         if (weaponSO.HitVFXprefab != null)

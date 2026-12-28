@@ -365439,7 +365439,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerFollowCamera
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7232420646639585384, guid: 37fba0a962411514691788b98063d249, type: 3}
+    - {fileID: 6787260655523545974, guid: 37fba0a962411514691788b98063d249, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -490962,17 +490964,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!114 &1854213118 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7232420646639585384, guid: 37fba0a962411514691788b98063d249, type: 3}
-  m_PrefabInstance: {fileID: 1364443085}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 85849158}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45e653bab7fb20e499bda25e1b646fea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1855737264
 GameObject:
   m_ObjectHideFlags: 0
@@ -597142,7 +597133,7 @@ PrefabInstance:
     - target: {fileID: 3772458469689109485, guid: 6999cc5cb502f5346b763e9d6a653bf4, type: 3}
       propertyPath: PlayerFollowCamera
       value: 
-      objectReference: {fileID: 1854213118}
+      objectReference: {fileID: 0}
     - target: {fileID: 5333411017088207638, guid: 6999cc5cb502f5346b763e9d6a653bf4, type: 3}
       propertyPath: gameManager
       value: 

@@ -859,10 +859,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 115c84314c10ada498482b0adf7f67ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
-  HitVFXprefab: {fileID: 1753345800626232647, guid: 46f671b8e59a8f843b17acb490cc9620, type: 3}
-  animator: {fileID: 1590831068}
-  MuzzelFlash: {fileID: 869940117}
-  DamageAmmount: 40
+  MuzzleFlash: {fileID: 0}
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -915,11 +915,6 @@ Transform:
 --- !u!4 &854793825 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4534628934037614969, guid: fab7a830163b08343921b5c60c9f6579, type: 3}
-  m_PrefabInstance: {fileID: 2064551271185221351}
-  m_PrefabAsset: {fileID: 0}
---- !u!198 &869940117 stripped
-ParticleSystem:
-  m_CorrespondingSourceObject: {fileID: 210611858586846298, guid: fab7a830163b08343921b5c60c9f6579, type: 3}
   m_PrefabInstance: {fileID: 2064551271185221351}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &989719102
@@ -1322,6 +1317,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 7096643520507021361, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
+      propertyPath: Priority.Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7096643520507021361, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
+      propertyPath: Priority.m_Value
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7096643520507021361, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
+      propertyPath: m_LegacyPriority
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7096643520507021361, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
+      propertyPath: m_StreamingVersion
+      value: 20241001
+      objectReference: {fileID: 0}
+    - target: {fileID: 7096643520507021361, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
+      propertyPath: Target.TrackingTarget
+      value: 
+      objectReference: {fileID: 302511468}
+    - target: {fileID: 7096643520507021361, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
+      propertyPath: Target.CustomLookAtTarget
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8762286023885395077, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
       propertyPath: m_Name
       value: PlayerFollowCamera
@@ -1386,7 +1405,9 @@ PrefabInstance:
       propertyPath: m_StreamingVersion
       value: 20241001
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8762286023885395323, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
+    - {fileID: 8016611308821737248, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

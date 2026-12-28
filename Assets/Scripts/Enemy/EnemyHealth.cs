@@ -53,7 +53,12 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (isDead || damage <= 0) return;
+        TryTakeDamage(damage);
+    }
+
+    public bool TryTakeDamage(int damage)
+    {
+        if (isDead || damage <= 0) return false;
 
         currentHealth -= damage;
 
@@ -61,6 +66,8 @@ public class EnemyHealth : MonoBehaviour
         {
             Die();
         }
+
+        return true;
     }
 
 

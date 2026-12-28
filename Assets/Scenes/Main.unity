@@ -6667,6 +6667,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5841327758336303691, guid: 37fba0a962411514691788b98063d249, type: 3}
+      propertyPath: Target.TrackingTarget
+      value: 
+      objectReference: {fileID: 4135013735572712035}
+    - target: {fileID: 5841327758336303691, guid: 37fba0a962411514691788b98063d249, type: 3}
+      propertyPath: Target.CustomLookAtTarget
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7232420646639585384, guid: 37fba0a962411514691788b98063d249, type: 3}
       propertyPath: m_Follow
       value: 
@@ -6675,7 +6683,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerFollowCamera
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7232420646639585384, guid: 37fba0a962411514691788b98063d249, type: 3}
+    - {fileID: 6787260655523545974, guid: 37fba0a962411514691788b98063d249, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
