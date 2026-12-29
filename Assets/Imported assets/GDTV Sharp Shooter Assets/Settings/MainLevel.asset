@@ -21,10 +21,10 @@ MonoBehaviour:
     m_Value: 1
   intensity:
     m_OverrideState: 1
-    m_Value: 0.75
+    m_Value: 0.5
   scatter:
     m_OverrideState: 1
-    m_Value: 0.5
+    m_Value: 0.45
   clamp:
     m_OverrideState: 0
     m_Value: 65472
@@ -111,10 +111,10 @@ MonoBehaviour:
   active: 1
   shadows:
     m_OverrideState: 1
-    m_Value: {x: 0.7259625, y: 0.798377, z: 1, w: 0}
+    m_Value: {x: 1, y: 1, z: 1, w: 0.19917014}
   midtones:
     m_OverrideState: 1
-    m_Value: {x: 0.7850491, y: 0.82902074, z: 1, w: 0}
+    m_Value: {x: 1, y: 1, z: 1, w: 0.0746888}
   highlights:
     m_OverrideState: 0
     m_Value: {x: 1, y: 1, z: 1, w: 0}
@@ -151,7 +151,7 @@ MonoBehaviour:
     m_Value: {x: 0.5, y: 0.5}
   intensity:
     m_OverrideState: 1
-    m_Value: 0.086
+    m_Value: 0.06
   smoothness:
     m_OverrideState: 1
     m_Value: 1
@@ -193,7 +193,7 @@ MonoBehaviour:
   active: 1
   temperature:
     m_OverrideState: 1
-    m_Value: -12.4
+    m_Value: -4
   tint:
     m_OverrideState: 0
     m_Value: 5.4
@@ -255,7 +255,7 @@ MonoBehaviour:
     m_Value: 0.2
   contrast:
     m_OverrideState: 1
-    m_Value: 13
+    m_Value: 3
   colorFilter:
     m_OverrideState: 0
     m_Value: {r: 1, g: 1, b: 1, a: 1}
@@ -264,4 +264,4 @@ MonoBehaviour:
     m_Value: 0
   saturation:
     m_OverrideState: 1
-    m_Value: 21.7
+    m_Value: 6
