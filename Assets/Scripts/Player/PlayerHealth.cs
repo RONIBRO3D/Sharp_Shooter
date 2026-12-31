@@ -39,7 +39,5 @@ public class PlayerHealth : MonoBehaviour
             IsAlive = false;
             gameManager.ReportPlayerDeath(this);
         }
-
-        HealthChanged?.Invoke(CurrentHealth);
     }
 }

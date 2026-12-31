@@ -21,18 +21,28 @@ public class Robot : MonoBehaviour
     [SerializeField, Min(0.05f)]
     private float jumpClearance = 0.55f;
     private const float JumpGravity = 32f;
-
-    private LinkPhase linkPhase;
-    private bool previousUpdateRotation;
-    private Vector3 playerAtEntry;
-    private Vector3 linkEnd;
+    private const float RepathDistance = 0.2f;
+    private const float PathRecheckSeconds = 0.25f;
+    private float nextPathCheck;
     private float linkDuration;
     private float launchSpeed;
+    private bool pathRequested;
+    private bool previousUpdateRotation;
 
+
+    private LinkPhase linkPhase;
+    private Vector3 playerAtEntry;
+    private Vector3 linkEnd;
+    private Vector3 lastPathTarget;
     private Vector3 linkStart;
 
     private NavMeshAgent agent;
     private EnemyHealth enemyHealth;
+
+
+
+  
+   
 
 
     private void Awake()
@@ -49,8 +59,8 @@ public class Robot : MonoBehaviour
     public void Initialize(Transform target)
     {
         playerTarget = target;
+        ResetDestinationCache();
     }
-
     private void Start()
     {
         if (playerTarget == null)
@@ -61,7 +71,11 @@ public class Robot : MonoBehaviour
     }
     private void Update()
     {
-        if (agent == null || !agent.isActiveAndEnabled) return;
+        if (agent == null || !agent.isActiveAndEnabled)
+        {
+            ResetDestinationCache();
+            return;
+        }
 
         if (agent.isOnOffMeshLink)
         {
@@ -71,8 +85,35 @@ public class Robot : MonoBehaviour
 
         linkProgress = 0f;
 
-        if (playerTarget != null && agent.isOnNavMesh)
-            agent.SetDestination(playerTarget.position);
+        if (playerTarget == null || !agent.isOnNavMesh)
+        {
+            ResetDestinationCache();
+            return;
+        }
+
+        UpdateDestination(playerTarget.position);
+    }
+
+    private void UpdateDestination(Vector3 target)
+    {
+        float now = Time.time;
+
+        if (now < nextPathCheck && (target - lastPathTarget).sqrMagnitude < RepathDistance * RepathDistance) return;
+
+        if (agent.pathPending) return;
+
+        nextPathCheck = now + PathRecheckSeconds;
+
+        if (pathRequested && target == lastPathTarget && agent.hasPath && !agent.isPathStale && agent.pathStatus == NavMeshPathStatus.PathComplete) return;
+
+        lastPathTarget = target;
+        pathRequested = agent.SetDestination(target);
+    }
+
+    private void ResetDestinationCache()
+    {
+        nextPathCheck = 0f;
+        pathRequested = false;
     }
 
     private void TraverseLink()
@@ -117,6 +158,8 @@ public class Robot : MonoBehaviour
 
     private void BeginLink()
     {
+        ResetDestinationCache();
+
         var data = agent.currentOffMeshLinkData;
 
         linkStart = transform.position;
@@ -180,6 +223,7 @@ public class Robot : MonoBehaviour
 
     private void OnDisable()
     {
+        ResetDestinationCache();
         ResetLink();
     }
     private void OnTriggerEnter(Collider other)

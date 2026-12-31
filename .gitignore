@@ -10,3 +10,9 @@
 *.userprefs
 # Visual Studio generated files
 .vs/
+# Unity profiler captures
+/ProfilerCaptures/
+
+# Unity recovery backups
+/Assets/_Recovery/
+/Assets/_Recovery.meta
