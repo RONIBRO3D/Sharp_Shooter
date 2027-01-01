@@ -14,7 +14,30 @@ namespace SharpShooter.Arena.Editor
     {
         internal const string ScenePath = "Assets/Scenes/MainLevel.unity";
         private const string SceneGuid = "3f213962e9853174e8f2488505ec9ee9";
-        private const string AssetRoot = "Assets/SharpShooterArena/";
+        // Resolve from this script's Unity ID after a Project-window move.
+        // The name lookup also supports an import with freshly generated metadata.
+        internal static string AssetRoot
+        {
+            get
+            {
+                const string suffix = "/Editor/ArenaTransfer.cs";
+                string script = AssetDatabase.GUIDToAssetPath("b7f09f74ff185d92b29efe2aa106619e");
+                if (string.IsNullOrEmpty(script) || !script.EndsWith(suffix, StringComparison.Ordinal))
+                {
+                    script = null;
+                    foreach (string id in AssetDatabase.FindAssets("ArenaTransfer t:MonoScript"))
+                    {
+                        string candidate = AssetDatabase.GUIDToAssetPath(id);
+                        if (!candidate.EndsWith(suffix, StringComparison.Ordinal)) continue;
+                        if (script != null) throw new InvalidOperationException("More than one copy of ArenaTransfer.cs was found.");
+                        script = candidate;
+                    }
+                }
+                if (string.IsNullOrEmpty(script))
+                    throw new InvalidOperationException("Cannot locate ArenaTransfer.cs. Keep its Editor folder inside the package.");
+                return script.Substring(0, script.Length - suffix.Length) + "/";
+            }
+        }
         private const string UndoLabel = "Apply Sharp Shooter arena lighting and materials";
 
         internal sealed class Plan
@@ -78,12 +101,13 @@ namespace SharpShooter.Arena.Editor
         private static Dictionary<Finish, Material> LoadMaterials()
         {
             var result = new Dictionary<Finish, Material>();
-            Shader panels = AssetDatabase.LoadAssetAtPath<Shader>(AssetRoot + "Shaders/ArenaPanels.shader");
+            string packageRoot = AssetRoot;
+            Shader panels = AssetDatabase.LoadAssetAtPath<Shader>(packageRoot + "Shaders/ArenaPanels.shader");
             if (!panels || !panels.isSupported || ShaderUtil.ShaderHasError(panels))
-                throw new InvalidOperationException("Check the shader under Assets/SharpShooterArena/Shaders and any Console errors. Use the project's URP profile.");
+                throw new InvalidOperationException("Check the shader under " + packageRoot + "Shaders and any Console errors. Use the project's URP profile.");
             foreach (Finish finish in Enum.GetValues(typeof(Finish)))
             {
-                string path = AssetRoot + "Materials/Arena_" + finish + ".mat";
+                string path = packageRoot + "Materials/Arena_" + finish + ".mat";
                 Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
                 if (!material || !material.shader || !material.shader.isSupported ||
                     (finish == Finish.Lamp ? material.shader.name != "Universal Render Pipeline/Lit" : material.shader != panels))

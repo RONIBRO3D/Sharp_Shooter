@@ -220,7 +220,7 @@ namespace SharpShooter.Arena.Editor
 
         private void Override(string finish, string property)
         {
-            var target = AssetDatabase.LoadAssetAtPath<Material>("Assets/SharpShooterArena/Materials/Arena_" + finish + ".mat");
+            var target = AssetDatabase.LoadAssetAtPath<Material>(ArenaTransfer.AssetRoot + "Materials/Arena_" + finish + ".mat");
             if (!target) throw new InvalidOperationException("The arena material is missing.");
             foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
             foreach (var mesh in root.GetComponentsInChildren<MeshRenderer>(true))
