@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe550779943c08b4d8d971bea8c2bb7a, type: 3}
+  m_Name: Menu Music
+  m_EditorClassIdentifier: Assembly-CSharp::SharpShooter.RunMenus.RunMusic
+  menuMusic: {fileID: 8300000, guid: 1317163f2cba2c34ab3c7c42708b3a4d, type: 3}
